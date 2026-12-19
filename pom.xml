@@ -23,7 +23,7 @@
   <parent>
     <groupId>net.tirasa.connid</groupId>
     <artifactId>connid</artifactId>
-    <version>1.6.2.0</version>
+    <version>1.7.2.0</version>
   </parent>
     
   <groupId>net.tirasa.connid.bundles</groupId>
@@ -63,7 +63,7 @@
   </ciManagement>
 
   <properties>
-    <connid.version>1.6.2.0</connid.version>
+    <connid.version>1.7.2.0</connid.version>
     <kafka.version>4.4.0</kafka.version>
     <jackson.version>2.23.1</jackson.version>
     <testcontainers.version>2.0.5</testcontainers.version>
@@ -154,6 +154,21 @@
           <showDeprecation>true</showDeprecation>
           <compilerArgument>-Xlint:unchecked</compilerArgument>
         </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <configuration>
+          <configLocation>https://raw.githubusercontent.com/Tirasa/ConnId/master/java/src/main/resources/checkstyle.xml</configLocation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.7.0</version>
       </plugin>
 
       <plugin>
@@ -266,6 +281,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>ianal-maven-plugin</artifactId>
+        <version>1.0-alpha-1</version>
         <executions>
           <execution>
             <phase>none</phase>
